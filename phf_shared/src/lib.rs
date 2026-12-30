@@ -558,6 +558,16 @@ macro_rules! tuple_impl {
                     }
                     $t.fmt_const(f)?;
                 )+
+                // A one-element tuple needs a trailing comma: `(1)` is
+                // just a parenthesized integer, not a tuple.
+                let mut count = 0;
+                $(
+                    let _ = $t;
+                    count += 1;
+                )+
+                if count == 1 {
+                    write!(f, ",")?;
+                }
                 write!(f, ")")
             }
         }

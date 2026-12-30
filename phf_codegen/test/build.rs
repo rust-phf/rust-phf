@@ -214,6 +214,15 @@ fn main() -> io::Result<()> {
             .build()
     )?;
 
+    writeln!(
+        &mut file,
+        "static SINGLE_TUPLE_MAP: ::phf::Map<(u32,), &'static str> = \n{};",
+        phf_codegen::Map::new()
+            .entry((1u32,), "\"first\"")
+            .entry((2u32,), "\"second\"")
+            .build()
+    )?;
+
     // Test tuple keys for Set
     writeln!(
         &mut file,

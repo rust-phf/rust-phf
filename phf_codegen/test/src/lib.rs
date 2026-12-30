@@ -220,6 +220,13 @@ mod test {
     }
 
     #[test]
+    fn single_tuple_map() {
+        assert_eq!("first", SINGLE_TUPLE_MAP[&(1u32,)]);
+        assert_eq!("second", SINGLE_TUPLE_MAP[&(2u32,)]);
+        assert!(!SINGLE_TUPLE_MAP.contains_key(&(3u32,)));
+    }
+
+    #[test]
     fn tuple_set() {
         assert!(TUPLE_SET.contains(&(1u32, "x")));
         assert!(TUPLE_SET.contains(&(2u32, "y")));

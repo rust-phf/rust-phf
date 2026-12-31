@@ -232,6 +232,13 @@ mod test {
     }
 
     #[test]
+    fn single_element_tuple_set() {
+        assert!(SINGLE_TUPLE_SET.contains(&("x",)));
+        assert!(SINGLE_TUPLE_SET.contains(&("y",)));
+        assert!(!SINGLE_TUPLE_SET.contains(&("z",)));
+    }
+
+    #[test]
     fn ordered_tuple_map() {
         assert_eq!("first", ORDERED_TUPLE_MAP[&(1u32, "a")]);
         assert_eq!("second", ORDERED_TUPLE_MAP[&(2u32, "b")]);

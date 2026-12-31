@@ -245,6 +245,13 @@ fn main() -> io::Result<()> {
             .build()
     )?;
 
+    // Test single element tuple keys
+    writeln!(
+        &mut file,
+        "static SINGLE_TUPLE_SET: ::phf::Set<(&'static str,)> = \n{};",
+        phf_codegen::Set::new().entry(("x",)).entry(("y",)).build()
+    )?;
+
     // Test nested tuple keys for Map
     writeln!(
         &mut file,

@@ -558,6 +558,10 @@ macro_rules! tuple_impl {
                     }
                     $t.fmt_const(f)?;
                 )+
+                // `(x)` is not a tuple, a single element needs a trailing comma
+                if [$(stringify!($t)),+].len() == 1 {
+                    write!(f, ",")?;
+                }
                 write!(f, ")")
             }
         }
